@@ -1,0 +1,29 @@
+name: WifiMonitor
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    macOS: "14.0"
+targets:
+  WifiMonitor:
+    type: application
+    platform: macOS
+    sources: [WifiMonitor]
+    info:
+      path: WifiMonitor/Info.plist
+      properties:
+        CFBundleName: WifiMonitor
+        LSUIElement: true
+        NSLocationUsageDescription: "Nécessaire pour lire le nom (SSID) du réseau Wi-Fi."
+        NSLocationWhenInUseUsageDescription: "Nécessaire pour lire le nom (SSID) du réseau Wi-Fi."
+    entitlements:
+      path: WifiMonitor/WifiMonitor.entitlements
+      properties:
+        com.apple.security.personal-information.location: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.WifiMonitor
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
