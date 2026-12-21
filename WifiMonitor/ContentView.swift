@@ -9,18 +9,18 @@ struct ContentView: View {
             header
 
             if monitor.locationDenied {
-                Text("SSID masqué : autorisez la localisation dans Réglages Système.")
+                Text("Network name hidden: allow Location access in System Settings.")
                     .font(.caption).foregroundStyle(.orange)
             }
 
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 4) {
-                row("Latence", latencyText)
-                row("Pertes (1 min)", monitor.lossRatio.map { "\(Int(($0 * 100).rounded())) %" } ?? "—")
+                row("Latency", latencyText)
+                row("Loss (1 min)", monitor.lossRatio.map { $0.formatted(.percent.precision(.fractionLength(0))) } ?? "—")
                 if monitor.rssi != 0 {
                     row("Signal", "\(monitor.rssi) dBm (\(signalQuality))")
                     row("SNR", "\(monitor.rssi - monitor.noise) dB")
-                    row("Débit lien", "\(Int(monitor.txRate)) Mb/s")
-                    if let c = monitor.channel { row("Canal", "\(c)") }
+                    row("Link rate", "\(Int(monitor.txRate)) Mb/s")
+                    if let c = monitor.channel { row("Channel", "\(c)") }
                     row("↓ / ↑", "\(fmt(monitor.downBps)) / \(fmt(monitor.upBps))")
                 }
             }
@@ -30,17 +30,17 @@ struct ContentView: View {
 
             Divider()
             HStack {
-                Text("Mesure toutes les").font(.caption).foregroundStyle(.secondary)
+                Text("Probe every").font(.caption).foregroundStyle(.secondary)
                 Picker("", selection: $monitor.probeInterval) {
-                    Text("5 s").tag(5.0)
-                    Text("10 s").tag(10.0)
-                    Text("30 s").tag(30.0)
+                    Text(verbatim: "5 s").tag(5.0)
+                    Text(verbatim: "10 s").tag(10.0)
+                    Text(verbatim: "30 s").tag(30.0)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .controlSize(.small)
             }
-            Button("Quitter") { NSApplication.shared.terminate(nil) }
+            Button("Quit") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
         }
         .padding(12)
@@ -55,7 +55,7 @@ struct ContentView: View {
             Image(nsImage: StatusDot.image(for: monitor.quality)).renderingMode(.original)
             VStack(alignment: .leading, spacing: 1) {
                 if monitor.quality == .offline {
-                    OfflineDurationText(monitor: monitor, clock: monitor.clock, prefix: "Coupée depuis")
+                    OfflineDurationText(monitor: monitor, clock: monitor.clock) { String(localized: "Down for \($0)") }
                         .font(.headline)
                 } else {
                     Text(verdict).font(.headline)
@@ -67,23 +67,23 @@ struct ContentView: View {
 
     private var verdict: String {
         switch monitor.quality {
-        case .good: "Bonne connexion"
-        case .poor: "Connexion instable"
-        case .offline: "Coupée"
-        case .unknown: "Mesure en cours…"
+        case .good: String(localized: "Good connection")
+        case .poor: String(localized: "Unstable connection")
+        case .offline: String(localized: "Down")
+        case .unknown: String(localized: "Measuring…")
         }
     }
 
     private var subtitle: String {
         if monitor.quality == .offline { return monitor.offlineReason }
-        if Snapshot.isActive { return "Mon réseau Wi-Fi" }
-        return monitor.ssid ?? (monitor.rssi != 0 ? "Wi-Fi" : "Réseau")
+        if Snapshot.isActive { return String(localized: "My Wi-Fi network") }
+        return monitor.ssid ?? (monitor.rssi != 0 ? "Wi-Fi" : String(localized: "Network"))
     }
 
     private var latencyText: String {
         let last = monitor.lastLatencyMs.map { "\(Int($0.rounded())) ms" } ?? "—"
         guard let med = monitor.medianLatencyMs else { return last }
-        return "\(last) (méd. \(Int(med.rounded())))"
+        return String(localized: "\(last) (median \(Int(med.rounded())))")
     }
 
     @ViewBuilder
@@ -99,31 +99,38 @@ struct ContentView: View {
                 }
             }
             .chartYScale(domain: 0...500)
-            .chartYAxis { AxisMarks(values: [0, 250, 500]) }
+            .chartYAxis { AxisMarks(values: [0, 250, 500]) { v in
+                AxisGridLine()
+                AxisValueLabel { if let i = v.as(Int.self) { Text(verbatim: "\(i)") } }
+            } }
             .chartXAxis(.hidden)
             .frame(height: 70)
-            Text("Latence (barres) et échecs (rouge), \(Int(monitor.probeInterval * 120 / 60)) dernières min")
+            Text("Latency (bars) and failures (red), last \(Int(monitor.probeInterval * 120 / 60)) min")
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }
 
     private var signalQuality: String {
         switch monitor.rssi {
-        case ..<(-80): "faible"
-        case ..<(-70): "moyen"
-        case ..<(-60): "bon"
-        default: "excellent"
+        case ..<(-80): String(localized: "weak")
+        case ..<(-70): String(localized: "fair")
+        case ..<(-60): String(localized: "good")
+        default: String(localized: "excellent")
         }
     }
 
-    private func row(_ k: String, _ v: String) -> some View {
-        GridRow { Text(k).foregroundStyle(.secondary); Text(v) }
+    private func row(_ k: LocalizedStringKey, _ v: String) -> some View {
+        GridRow { Text(k).foregroundStyle(.secondary); Text(verbatim: v) }
     }
 
     private func fmt(_ bps: Double) -> String {
         let b = max(bps, 0)
-        if b >= 1_000_000 { return String(format: "%.1f MB/s", b / 1_000_000) }
-        return String(format: "%.0f kB/s", b / 1_000)
+        if b >= 1_000_000 {
+            let v = (b / 1_000_000).formatted(.number.precision(.fractionLength(1)))
+            return String(localized: "\(v) MB/s")
+        }
+        let v = (b / 1_000).formatted(.number.precision(.fractionLength(0)))
+        return String(localized: "\(v) kB/s")
     }
 }
 

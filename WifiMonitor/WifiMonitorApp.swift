@@ -23,12 +23,11 @@ struct StatusLabel: View {
             Image(nsImage: StatusDot.image(for: monitor.quality))
                 .renderingMode(.original)
             if monitor.quality == .offline {
-                OfflineDurationText(monitor: monitor, clock: monitor.clock, prefix: "Coupé")
+                OfflineDurationText(monitor: monitor, clock: monitor.clock) { String(localized: "Down \($0)") }
             } else {
-                Text(text).monospacedDigit()
+                Text(verbatim: text).monospacedDigit()
             }
         }
-        .task { await Snapshot.runIfRequested(monitor: monitor) }
     }
 
     private var text: String {
@@ -36,7 +35,7 @@ struct StatusLabel: View {
         case .unknown:
             return "…"
         case .offline:
-            return "Coupé"
+            return String(localized: "Down")
         case .good, .poor:
             return monitor.lastLatencyMs.map { "\(Int($0.rounded())) ms" } ?? "…"
         }
@@ -47,35 +46,17 @@ struct StatusLabel: View {
 struct OfflineDurationText: View {
     let monitor: WifiMonitor
     @ObservedObject var clock: OfflineClock
-    let prefix: String
+    let format: (String) -> String
 
     var body: some View {
-        Text("\(prefix) \(formatDuration(monitor.offlineDuration(at: clock.now)))").monospacedDigit()
+        Text(verbatim: format(formatDuration(monitor.offlineDuration(at: clock.now)))).monospacedDigit()
     }
 }
 
-/// Outil de documentation : avec `WIFIMONITOR_SNAPSHOT=1`, le popover est aussi affiché
-/// dans une fenêtre normale (nom du réseau masqué) et son numéro de fenêtre est écrit
-/// sur la sortie standard, pour `screencapture -l <numéro>`.
+/// Outil de documentation : avec `WIFIMONITOR_SNAPSHOT=1`, le nom du réseau est masqué
+/// dans le popover, pour pouvoir publier des captures d'écran.
 enum Snapshot {
     static var isActive: Bool { ProcessInfo.processInfo.environment["WIFIMONITOR_SNAPSHOT"] != nil }
-    private static var window: NSWindow?
-
-    @MainActor
-    static func runIfRequested(monitor: WifiMonitor) async {
-        guard isActive, window == nil else { return }
-        let host = NSHostingController(rootView: ContentView(monitor: monitor))
-        let w = NSWindow(contentViewController: host)
-        w.styleMask = [.titled, .fullSizeContentView]
-        w.titlebarAppearsTransparent = true
-        w.titleVisibility = .hidden
-        w.center()
-        w.makeKeyAndOrderFront(nil)
-        NSApp.activate()
-        window = w
-        print(w.windowNumber)
-        fflush(stdout)
-    }
 }
 
 enum StatusDot {

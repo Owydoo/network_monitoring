@@ -10,6 +10,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>WifiMonitor</string>
 	<key>CFBundlePackageType</key>
@@ -21,8 +26,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
-	<string>Nécessaire pour lire le nom (SSID) du réseau Wi-Fi.</string>
+	<string>Needed to read the Wi-Fi network name (SSID).</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nécessaire pour lire le nom (SSID) du réseau Wi-Fi.</string>
+	<string>Needed to read the Wi-Fi network name (SSID).</string>
 </dict>
 </plist>

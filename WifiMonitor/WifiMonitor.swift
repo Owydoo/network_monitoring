@@ -214,8 +214,10 @@ final class WifiMonitor: NSObject, ObservableObject, CWEventDelegate, CLLocation
 
     /// Raison de la coupure, pour le popover.
     var offlineReason: String {
-        if !pathSatisfied { return ssid == nil && rssi == 0 ? "Wi-Fi déconnecté" : "Aucun réseau" }
-        return "Wi-Fi connecté, pas d'accès Internet"
+        if !pathSatisfied {
+            return ssid == nil && rssi == 0 ? String(localized: "Wi-Fi disconnected") : String(localized: "No network")
+        }
+        return String(localized: "Wi-Fi connected, no Internet access")
     }
 
     private func evaluate() {

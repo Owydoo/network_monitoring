@@ -1,6 +1,7 @@
 name: WifiMonitor
 options:
   bundleIdPrefix: com.local
+  developmentLanguage: en
   deploymentTarget:
     macOS: "14.0"
 targets:
@@ -12,9 +13,12 @@ targets:
       path: WifiMonitor/Info.plist
       properties:
         CFBundleName: WifiMonitor
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleLocalizations: [en, fr]
         LSUIElement: true
-        NSLocationUsageDescription: "Nécessaire pour lire le nom (SSID) du réseau Wi-Fi."
-        NSLocationWhenInUseUsageDescription: "Nécessaire pour lire le nom (SSID) du réseau Wi-Fi."
+        NSLocationUsageDescription: "Needed to read the Wi-Fi network name (SSID)."
+        NSLocationWhenInUseUsageDescription: "Needed to read the Wi-Fi network name (SSID)."
     entitlements:
       path: WifiMonitor/WifiMonitor.entitlements
       properties:
@@ -26,4 +30,5 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         ENABLE_APP_SANDBOX: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
         GENERATE_INFOPLIST_FILE: NO

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A3C1B760182981720399C8C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F86581D510640AE1898CB81F /* Localizable.xcstrings */; };
+		1E0FFA0C53068362C0990E8B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C07183E09FA2DB998A5FDBA5 /* InfoPlist.xcstrings */; };
 		35DEF9BC791F525D631C8D62 /* WifiMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDEA83286FDFF0C3317B8B0A /* WifiMonitorApp.swift */; };
 		9D8212452A715D9FAA0950F8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D313A89D8467C6039195F41 /* ContentView.swift */; };
 		F8BE059025E2D6AC303144D9 /* WifiMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54970807EBE007A671363A9B /* WifiMonitor.swift */; };
@@ -16,8 +18,10 @@
 		3D313A89D8467C6039195F41 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		54970807EBE007A671363A9B /* WifiMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiMonitor.swift; sourceTree = "<group>"; };
 		66166CD27E2642ECFD00A644 /* WifiMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WifiMonitor.entitlements; sourceTree = "<group>"; };
+		C07183E09FA2DB998A5FDBA5 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		C9BA21D8F6E0545E2BD6D4B5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CE1645B8F78F352EC3CE2710 /* WifiMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WifiMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F86581D510640AE1898CB81F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FDEA83286FDFF0C3317B8B0A /* WifiMonitorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiMonitorApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -35,6 +39,8 @@
 			children = (
 				3D313A89D8467C6039195F41 /* ContentView.swift */,
 				C9BA21D8F6E0545E2BD6D4B5 /* Info.plist */,
+				C07183E09FA2DB998A5FDBA5 /* InfoPlist.xcstrings */,
+				F86581D510640AE1898CB81F /* Localizable.xcstrings */,
 				66166CD27E2642ECFD00A644 /* WifiMonitor.entitlements */,
 				54970807EBE007A671363A9B /* WifiMonitor.swift */,
 				FDEA83286FDFF0C3317B8B0A /* WifiMonitorApp.swift */,
@@ -58,6 +64,7 @@
 			buildConfigurationList = A5CE4B4D9D4894187336C0C7 /* Build configuration list for PBXNativeTarget "WifiMonitor" */;
 			buildPhases = (
 				C9E5634B8090AC557D7560E0 /* Sources */,
+				FD727C6A954CCF14FE577DDA /* Resources */,
 			);
 			buildRules = (
 			);
@@ -90,6 +97,7 @@
 			knownRegions = (
 				Base,
 				en,
+				fr,
 			);
 			mainGroup = 3F96EF5F780ADD507AB91B5F;
 			minimizedProjectReferenceProxies = 1;
@@ -102,6 +110,18 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FD727C6A954CCF14FE577DDA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E0FFA0C53068362C0990E8B /* InfoPlist.xcstrings in Resources */,
+				0A3C1B760182981720399C8C /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C9E5634B8090AC557D7560E0 /* Sources */ = {
@@ -197,6 +217,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.WifiMonitor;
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -274,6 +295,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.local.WifiMonitor;
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
